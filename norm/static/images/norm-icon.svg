@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#15181d"/>
+  <!-- Platform step -->
+  <rect x="34" y="38" width="22" height="16" rx="2" fill="#9ca3af"/>
+  <!-- Ground line -->
+  <line x1="8" y1="54" x2="56" y2="54" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Tilted box pivoting on platform corner -->
+  <g transform="translate(34,38) rotate(-32)">
+    <rect x="-20" y="-20" width="20" height="20" rx="2" fill="#22d3ee" stroke="#ffffff" stroke-width="1.8"/>
+    <text x="-10" y="-6" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="11" fill="#15181d">N</text>
+  </g>
+  <!-- Two multi-robot contact point indicators (orange) -->
+  <circle cx="15" cy="36" r="3.5" fill="#f97316" stroke="#fff" stroke-width="1.2"/>
+  <circle cx="31" cy="18" r="3.5" fill="#f97316" stroke="#fff" stroke-width="1.2"/>
+</svg>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description"
+    content="NORM: Non-prehensile Multi-Robot Mobile Manipulation of Large Objects (Preliminary Project Page)">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>
+    NORM: Non-prehensile Multi-Robot Mobile Manipulation of Large Objects
+  </title>
+
+  <link rel="icon" type="image/svg+xml" href="./static/images/norm-icon.svg" />
+  <link rel="apple-touch-icon" href="./static/images/norm-icon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,18..72,400;0,18..72,500;1,18..72,400&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/style.css">
+
+  <script src="./config.js"></script>
+  <script src="./static/js/load-config.js"></script>
+</head>
+
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top">NORM</a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#method">Method</a>
+      <a href="#demos">Sim Demos</a>
+      <a href="#hardware">Real-World</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= BANNER ================= -->
+<section class="hero is-link is-fullheight video" id="top" style="overflow: hidden; position:relative;">
+  <div class="hero-video" style="height: 100%; width: 177.77777778vh; min-width: 100%;min-height: 56.25vw;">
+    <video playsinline autoplay muted loop>
+      <source data-src="videos.teaserDesktop" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-video is-hidden-tablet is-inline-block-mobile"
+    style="height: 154.28571428vw; width: 100%; min-width:64.81481481vh;min-height:100%;">
+    <video playsinline autoplay muted loop>
+      <source data-src="videos.teaserMobile" type="video/mp4">
+    </video>
+  </div>
+  <div class="overlay"></div>
+
+  <div class="hero-body">
+    <div class="banner-content">
+      <p class="banner-venue" data-text="text.venue"></p>
+      <h1 class="banner-title" data-text="text.title"></h1>
+      <p class="banner-subtitle" data-text="text.subtitle"></p>
+      <p class="banner-tagline" data-text="text.tagline"></p>
+      <div class="banner-authors" data-authors></div>
+      <div class="banner-affiliations" data-text="text.affiliations"></div>
+      <div class="banner-buttons">
+        <a class="btn" href="#" data-href="links.paperPdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v4h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          Paper (coming soon)
+        </a>
+        <a class="btn" href="#" data-href="links.video" target="_blank" rel="noopener">
+          <img class="ico" src="./static/images/youtube.svg" alt="" />
+          Video (coming soon)
+        </a>
+        <a class="btn" href="#" data-href="links.code" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z" fill="currentColor"/></svg>
+          Code (coming soon)
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- ================= OVERVIEW ================= -->
+  <section class="section" id="overview">
+    <div class="container">
+      <h2>Overview</h2>
+      <p class="lead">
+        Repositioning large crates, beams, and panels that exceed gripper width requires two mobile manipulators to
+        push and pivot them against the environment&mdash;and change contacts midway as pushed faces rotate away.
+        <strong>NORM</strong> (<em>Non-prehensile Multi-Robot Mobile Manipulation</em>) splits a reference object
+        trajectory into stages at environment-supported rest poses, plans contact transitions across stages, and
+        distills stage-specific reinforcement learning teachers into a single decentralized policy per team. We
+        evaluate NORM across four multi-stage manipulation tasks in Isaac Lab on both wheeled (Ridgeback + Franka) and
+        legged (Unitree Go2 + SO-100) robot teams, alongside ongoing sim-to-real deployment on physical quadruped
+        manipulators.
+      </p>
+
+      <div class="cards" style="margin-top: 32px;">
+        <div class="card">
+          <div class="card-num">01</div>
+          <h3>Contact Planning</h3>
+          <p>Detects quasi-static rest poses where the environment supports the object alone, allowing both robots to
+            safely release and switch to new pushing contacts.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">02</div>
+          <h3>Decentralized Policy</h3>
+          <p>Distills per-stage RL teachers into one recurrent policy that runs independently on each robot from local
+            observations without stage labels.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">03</div>
+          <h3>Two Robot Teams</h3>
+          <p>Validated across four long-horizon tasks on omnidirectional Ridgeback + Franka robots and legged Unitree
+            Go2 + SO-100 robots, with real-world hardware transfer in progress.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= METHOD ================= -->
+  <section class="section section-tint" id="method">
+    <div class="container">
+      <h2>Method Preview</h2>
+      <p class="lead">
+        NORM pairs rest-pose trajectory splitting and contact selection with teacher-student policy distillation.
+      </p>
+
+      <figure class="figure">
+        <img data-src="images.architecture" alt="NORM planning and learning overview" />
+        <figcaption>
+          <strong>NORM pipeline.</strong> <em>Top:</em> Split the reference trajectory at rest poses (&eta; = 1) and
+          select reachable contact pairs that drive each stage's motion. <em>Bottom:</em> Train per-stage RL teachers
+          and distill them via DAgger into a single recurrent student policy &pi;<sub>&theta;</sub> deployed on each
+          robot.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= PRELIMINARY SIMULATION DEMOS ================= -->
+  <section class="section" id="demos">
+    <div class="container">
+      <h2>Preliminary Simulation Rollouts</h2>
+      <p class="lead">
+        Decentralized policies executing non-prehensile pivoting and mid-task contact changes across four tasks in
+        Isaac Lab.
+      </p>
+
+      <h3 style="margin-top: 28px;">Wheeled Team (Clearpath Ridgeback + Franka)</h3>
+      <div class="grid">
+        <figure class="grid-item">
+          <video autoplay muted loop playsinline controls preload="metadata">
+            <source data-src="videos.wheeledBox" type="video/mp4">
+          </video>
+          <figcaption><strong>Box.</strong> Standing up a large crate, leaning it against the platform edge, and rolling it onto the platform.</figcaption>
+        </figure>
+        <figure class="grid-item">
+          <video autoplay muted loop playsinline controls preload="metadata">
+            <source data-src="videos.wheeledPeg" type="video/mp4">
+          </video>
+          <figcaption><strong>Peg.</strong> Rotating a long peg, switching contacts to lift its front end, and sliding it into a wall socket.</figcaption>
+        </figure>
+        <figure class="grid-item">
+          <video autoplay muted loop playsinline controls preload="metadata">
+            <source data-src="videos.wheeledStick" type="video/mp4">
+          </video>
+          <figcaption><strong>Stick.</strong> Sliding a block past the deck edge, lifting it with a jointly held stick, and pushing it onto the step.</figcaption>
+        </figure>
+        <figure class="grid-item">
+          <video autoplay muted loop playsinline controls preload="metadata">
+            <source data-src="videos.wheeledSlab" type="video/mp4">
+          </video>
+          <figcaption><strong>Slab.</strong> Sliding a slab out of its bay, standing it on edge, spinning 180&deg;, and placing it back inverted.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Legged Team (Unitree Go2 + SO-100)</h3>
+      <div class="grid">
+        <figure class="grid-item">
+          <video autoplay muted loop playsinline controls preload="metadata">
+            <source data-src="videos.leggedBox" type="video/mp4">
+          </video>
+          <figcaption><strong>Box.</strong> Two Go2 + SO-100 quadrupeds push, pivot, and roll the box onto the platform.</figcaption>
+        </figure>
+        <figure class="grid-item">
+          <video autoplay muted loop playsinline controls preload="metadata">
+            <source data-src="videos.leggedPeg" type="video/mp4">
+          </video>
+          <figcaption><strong>Peg.</strong> Dual quadrupeds align the beam, elevate its nose, and insert it into the socket.</figcaption>
+        </figure>
+        <figure class="grid-item">
+          <video autoplay muted loop playsinline controls preload="metadata">
+            <source data-src="videos.leggedStick" type="video/mp4">
+          </video>
+          <figcaption><strong>Stick.</strong> Cooperative stick-assisted lifting and placement onto the raised step.</figcaption>
+        </figure>
+        <figure class="grid-item">
+          <video autoplay muted loop playsinline controls preload="metadata">
+            <source data-src="videos.leggedSlab" type="video/mp4">
+          </video>
+          <figcaption><strong>Slab.</strong> Bay extraction, upright pivot, 180&deg; turn, and upside-down re-insertion.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRELIMINARY REAL-WORLD SETUP ================= -->
+  <section class="section section-tint" id="hardware">
+    <div class="container">
+      <h2>Preliminary Real-World Deployment</h2>
+      <p class="lead">
+        Ongoing sim-to-real experiments on two Unitree Go2 EDU quadrupeds equipped with 3D-printed SO-100 arms.
+      </p>
+
+      <div class="hw-grid">
+        <figure class="figure" style="margin-top: 0;">
+          <img data-src="images.hardwarePhoto" alt="Unitree Go2 EDU with mounted SO-100 arm" />
+          <figcaption>
+            <strong>Hardware setup.</strong> Unitree Go2 EDU carrying a 6-servo SO-100 arm driven over USB from the
+            onboard Jetson Orin NX.
+          </figcaption>
+        </figure>
+        <figure class="figure" style="margin-top: 0;">
+          <img data-src="images.realDeployment" alt="Preliminary real-world box task deployment" />
+          <figcaption>
+            <strong>Preliminary sim-to-real test.</strong> Two Go2 + SO-100 robots pushing and pivoting the box onto
+            the platform.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>
+      Website template modified from <a href="https://zhaoy37.github.io/Duet/">DUET</a>, <a
+        href="https://nerfies.github.io/">NeRFies</a>, <a
+        href="https://umi-on-legs.github.io/">UMI on Legs</a>, and <a
+        href="https://crossformer-model.github.io/">CrossFormer</a>.
+    </p>
+    <p class="muted small">
+      This website is licensed under a <a rel="license"
+        href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0
+        International License</a>.
+    </p>
+  </div>
+</footer>
+
+<script src="./static/js/script.js"></script>
+
+</body>
+
+</html>
